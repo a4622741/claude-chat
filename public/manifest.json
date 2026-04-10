@@ -1,0 +1,14 @@
+{
+  "name": "Claude Chat",
+  "short_name": "Claude Chat",
+  "description": "Cross-device AI Chat powered by Claude",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1a1a2e",
+  "theme_color": "#d4a574",
+  "orientation": "any",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
