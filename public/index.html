@@ -17,7 +17,7 @@
   --text:#e8e8f0;--text2:#a0a0c0;--text3:#707090;
   --accent:#d4a574;--accent2:#e8c49a;
   --user-bg:#2a3a5c;--ai-bg:#1e1e3a;
-  --danger:#e74c3c;--success:#2ecc71;
+  --danger:#e74c3c;--success:#2ecc71;--warning:#f39c12;--info:#3498db;
   --radius:16px;--radius-sm:10px;
   --safe-top:env(safe-area-inset-top,0px);
   --safe-bottom:env(safe-area-inset-bottom,0px);
@@ -35,14 +35,26 @@ html,body{height:100%;overflow:hidden;font-family:-apple-system,BlinkMacSystemFo
 .sidebar-header h2{font-size:18px;color:var(--accent);font-weight:600}
 .new-chat-btn{background:var(--accent);color:var(--bg);border:none;border-radius:var(--radius-sm);padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;transition:.2s}
 .new-chat-btn:hover{background:var(--accent2)}
-.conv-list{flex:1;overflow-y:auto;padding:8px}
-.conv-item{padding:12px 14px;border-radius:var(--radius-sm);cursor:pointer;margin-bottom:4px;display:flex;align-items:center;justify-content:space-between;transition:.15s;font-size:14px;color:var(--text2)}
-.conv-item:hover,.conv-item.active{background:var(--surface2);color:var(--text)}
-.conv-item.active{border-left:3px solid var(--accent)}
-.conv-item .title{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.conv-item .delete-btn{opacity:0;background:none;border:none;color:var(--danger);cursor:pointer;font-size:16px;padding:2px 6px;border-radius:4px}
-.conv-item:hover .delete-btn{opacity:.7}
-.conv-item .delete-btn:hover{opacity:1;background:rgba(231,76,60,.15)}
+
+/* Sidebar Tabs */
+.sidebar-tabs{display:flex;border-bottom:1px solid var(--surface3)}
+.sidebar-tab{flex:1;padding:10px;text-align:center;font-size:13px;font-weight:600;color:var(--text3);cursor:pointer;border-bottom:2px solid transparent;transition:.2s}
+.sidebar-tab:hover{color:var(--text2)}
+.sidebar-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+
+.sidebar-panel{flex:1;overflow-y:auto;display:none}
+.sidebar-panel.active{display:flex;flex-direction:column}
+
+.conv-list,.project-list{flex:1;overflow-y:auto;padding:8px}
+.conv-item,.project-item{padding:12px 14px;border-radius:var(--radius-sm);cursor:pointer;margin-bottom:4px;display:flex;align-items:center;justify-content:space-between;transition:.15s;font-size:14px;color:var(--text2)}
+.conv-item:hover,.conv-item.active,.project-item:hover,.project-item.active{background:var(--surface2);color:var(--text)}
+.conv-item.active,.project-item.active{border-left:3px solid var(--accent)}
+.conv-item .title,.project-item .title{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.conv-item .delete-btn,.project-item .delete-btn{opacity:0;background:none;border:none;color:var(--danger);cursor:pointer;font-size:16px;padding:2px 6px;border-radius:4px}
+.conv-item:hover .delete-btn,.project-item:hover .delete-btn{opacity:.7}
+.conv-item .delete-btn:hover,.project-item .delete-btn:hover{opacity:1;background:rgba(231,76,60,.15)}
+.project-item .badge{background:var(--surface3);color:var(--text2);font-size:11px;padding:2px 7px;border-radius:10px;margin-right:6px}
+
 .sidebar-footer{padding:12px 16px;border-top:1px solid var(--surface3);padding-bottom:calc(12px + var(--safe-bottom))}
 .settings-btn{width:100%;background:var(--surface2);border:1px solid var(--surface3);color:var(--text2);padding:10px;border-radius:var(--radius-sm);cursor:pointer;font-size:13px;display:flex;align-items:center;gap:8px;transition:.2s}
 .settings-btn:hover{background:var(--surface3);color:var(--text)}
@@ -53,7 +65,10 @@ html,body{height:100%;overflow:hidden;font-family:-apple-system,BlinkMacSystemFo
 .topbar .model-select{background:var(--surface2);border:1px solid var(--surface3);color:var(--text);padding:6px 12px;border-radius:var(--radius-sm);font-size:13px;cursor:pointer;flex-shrink:0}
 .topbar .conv-title{flex:1;font-size:15px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;color:var(--text2)}
 
-/* Messages */
+/* ===== CHAT VIEW ===== */
+#chatView{flex:1;display:flex;flex-direction:column;min-height:0}
+#chatView.hidden{display:none}
+
 .messages{flex:1;overflow-y:auto;padding:16px;scroll-behavior:smooth}
 .messages::-webkit-scrollbar{width:6px}
 .messages::-webkit-scrollbar-thumb{background:var(--surface3);border-radius:3px}
@@ -76,26 +91,20 @@ html,body{height:100%;overflow:hidden;font-family:-apple-system,BlinkMacSystemFo
 .msg-content li{margin-bottom:4px}
 .msg-content blockquote{border-left:3px solid var(--accent);padding-left:12px;color:var(--text2);margin:10px 0}
 .msg-content h1,.msg-content h2,.msg-content h3{margin:16px 0 8px;color:var(--accent2)}
-.msg-content h1{font-size:20px}
-.msg-content h2{font-size:17px}
-.msg-content h3{font-size:15px}
+.msg-content h1{font-size:20px}.msg-content h2{font-size:17px}.msg-content h3{font-size:15px}
 .msg-content table{border-collapse:collapse;margin:10px 0;width:100%;font-size:14px}
 .msg-content th,.msg-content td{border:1px solid var(--surface3);padding:8px 12px;text-align:left}
 .msg-content th{background:var(--surface)}
 .msg-content a{color:var(--accent);text-decoration:none}
 .msg-content a:hover{text-decoration:underline}
 .msg-content hr{border:none;border-top:1px solid var(--surface3);margin:12px 0}
-
-/* Streaming cursor */
 .streaming .msg-content::after{content:"";display:inline-block;width:8px;height:18px;background:var(--accent);margin-left:2px;animation:blink 1s infinite;vertical-align:text-bottom;border-radius:2px}
 @keyframes blink{0%,50%{opacity:1}51%,100%{opacity:0}}
 
-/* Welcome */
 .welcome{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:var(--text3);text-align:center;padding:20px}
 .welcome h1{font-size:28px;color:var(--accent);margin-bottom:8px;font-weight:700}
 .welcome p{font-size:15px;max-width:400px;line-height:1.6}
 
-/* Input Area */
 .input-area{padding:12px 16px;padding-bottom:calc(12px + var(--safe-bottom));border-top:1px solid var(--surface3);background:var(--bg)}
 .input-wrap{max-width:820px;margin:0 auto;display:flex;gap:10px;align-items:flex-end}
 .input-wrap textarea{flex:1;background:var(--surface2);border:1px solid var(--surface3);color:var(--text);padding:12px 16px;border-radius:var(--radius);font-size:15px;font-family:inherit;resize:none;min-height:48px;max-height:200px;line-height:1.5;outline:none;transition:border .2s}
@@ -107,19 +116,89 @@ html,body{height:100%;overflow:hidden;font-family:-apple-system,BlinkMacSystemFo
 .send-btn.stop{background:var(--danger)}
 .typing-hint{text-align:center;font-size:12px;color:var(--text3);margin-top:6px;max-width:820px;margin-left:auto;margin-right:auto}
 
-/* Settings Modal */
+/* ===== PROJECT VIEW ===== */
+#projectView{flex:1;display:none;flex-direction:column;min-height:0}
+#projectView.active{display:flex}
+
+.project-topbar{display:flex;align-items:center;padding:12px 16px;padding-top:calc(12px + var(--safe-top));border-bottom:1px solid var(--surface3);background:var(--bg);gap:12px;min-height:56px}
+.project-topbar .proj-name{flex:1;font-size:16px;font-weight:600;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.project-topbar .view-toggle{display:flex;gap:4px}
+.view-toggle button{background:var(--surface2);border:1px solid var(--surface3);color:var(--text3);padding:6px 12px;font-size:12px;cursor:pointer;border-radius:var(--radius-sm);transition:.2s}
+.view-toggle button.active{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.add-task-btn{background:var(--accent);color:var(--bg);border:none;border-radius:var(--radius-sm);padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer}
+.add-task-btn:hover{background:var(--accent2)}
+
+/* Project Welcome */
+.project-welcome{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:var(--text3);text-align:center;padding:20px}
+.project-welcome h1{font-size:24px;color:var(--accent);margin-bottom:8px}
+
+/* Kanban Board */
+.kanban{flex:1;display:flex;gap:12px;padding:16px;overflow-x:auto;overflow-y:hidden}
+.kanban-col{min-width:260px;max-width:320px;flex:1;background:var(--bg2);border:1px solid var(--surface3);border-radius:var(--radius);display:flex;flex-direction:column;max-height:100%}
+.kanban-col-header{padding:12px 14px;border-bottom:1px solid var(--surface3);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.kanban-col-header h3{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.col-todo h3{color:var(--text2)}.col-progress h3{color:var(--info)}.col-review h3{color:var(--warning)}.col-done h3{color:var(--success)}
+.kanban-col-header .count{font-size:11px;background:var(--surface3);color:var(--text2);padding:2px 8px;border-radius:10px}
+.kanban-cards{flex:1;overflow-y:auto;padding:8px}
+.kanban-cards::-webkit-scrollbar{width:4px}
+.kanban-cards::-webkit-scrollbar-thumb{background:var(--surface3);border-radius:2px}
+
+/* Task Card */
+.task-card{background:var(--surface);border:1px solid var(--surface3);border-radius:var(--radius-sm);padding:12px;margin-bottom:8px;cursor:pointer;transition:.2s;animation:fadeIn .3s}
+.task-card:hover{border-color:var(--accent);transform:translateY(-1px)}
+.task-card-title{font-size:14px;font-weight:500;margin-bottom:6px;color:var(--text)}
+.task-card-desc{font-size:12px;color:var(--text3);line-height:1.4;margin-bottom:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.task-card-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.task-tag{font-size:10px;padding:2px 8px;border-radius:8px;font-weight:600}
+.tag-high{background:rgba(231,76,60,.2);color:#e74c3c}
+.tag-medium{background:rgba(243,156,18,.2);color:#f39c12}
+.tag-low{background:rgba(52,152,219,.2);color:#3498db}
+.task-due{font-size:11px;color:var(--text3)}
+.task-due.overdue{color:var(--danger)}
+.task-assignee{font-size:11px;color:var(--text3);margin-left:auto}
+
+/* List View */
+.task-list-view{flex:1;overflow-y:auto;padding:16px}
+.task-list-view::-webkit-scrollbar{width:6px}
+.task-list-view::-webkit-scrollbar-thumb{background:var(--surface3);border-radius:3px}
+.task-list-section{margin-bottom:20px}
+.task-list-section h3{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--text3);margin-bottom:8px;padding:0 4px}
+.task-row{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--surface);border:1px solid var(--surface3);border-radius:var(--radius-sm);margin-bottom:6px;cursor:pointer;transition:.2s}
+.task-row:hover{border-color:var(--accent)}
+.task-checkbox{width:20px;height:20px;border:2px solid var(--surface3);border-radius:50%;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:.2s;background:none}
+.task-checkbox:hover{border-color:var(--accent)}
+.task-checkbox.checked{background:var(--success);border-color:var(--success);color:#fff;font-size:12px}
+.task-row-title{flex:1;font-size:14px;color:var(--text)}
+.task-row-title.done-text{text-decoration:line-through;color:var(--text3)}
+.task-row-meta{display:flex;align-items:center;gap:8px}
+
+/* Project Stats */
+.project-stats{display:flex;gap:12px;padding:0 16px 12px;flex-wrap:wrap}
+.stat-card{background:var(--surface);border:1px solid var(--surface3);border-radius:var(--radius-sm);padding:12px 16px;flex:1;min-width:100px;text-align:center}
+.stat-card .num{font-size:24px;font-weight:700;color:var(--accent)}
+.stat-card .label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
+.progress-bar{height:4px;background:var(--surface3);border-radius:2px;margin:12px 16px 0;overflow:hidden}
+.progress-bar .fill{height:100%;background:var(--success);border-radius:2px;transition:width .3s}
+
+/* ===== MODALS ===== */
 .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
 .modal-overlay.show{display:flex}
-.modal{background:var(--bg2);border:1px solid var(--surface3);border-radius:var(--radius);padding:24px;width:100%;max-width:480px;max-height:80vh;overflow-y:auto}
+.modal{background:var(--bg2);border:1px solid var(--surface3);border-radius:var(--radius);padding:24px;width:100%;max-width:520px;max-height:85vh;overflow-y:auto}
 .modal h3{color:var(--accent);margin-bottom:16px;font-size:18px}
 .modal label{display:block;font-size:13px;color:var(--text2);margin-bottom:4px;margin-top:14px}
+.modal label:first-of-type{margin-top:0}
 .modal input,.modal textarea,.modal select{width:100%;background:var(--surface);border:1px solid var(--surface3);color:var(--text);padding:10px 12px;border-radius:var(--radius-sm);font-size:14px;font-family:inherit;outline:none}
 .modal input:focus,.modal textarea:focus{border-color:var(--accent)}
 .modal textarea{min-height:80px;resize:vertical}
 .modal-actions{display:flex;gap:10px;margin-top:20px;justify-content:flex-end}
 .modal-actions button{padding:10px 20px;border-radius:var(--radius-sm);border:none;cursor:pointer;font-size:14px;font-weight:500}
 .btn-primary{background:var(--accent);color:var(--bg)}
+.btn-primary:hover{background:var(--accent2)}
 .btn-secondary{background:var(--surface2);color:var(--text2);border:1px solid var(--surface3) !important}
+.btn-danger{background:var(--danger);color:#fff}
+.btn-danger:hover{background:#c0392b}
+.form-row{display:flex;gap:12px}
+.form-row>div{flex:1}
 
 /* Responsive */
 @media(max-width:768px){
@@ -129,7 +208,13 @@ html,body{height:100%;overflow:hidden;font-family:-apple-system,BlinkMacSystemFo
   .sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99}
   .sidebar-overlay.show{display:block}
   .msg-content{font-size:14px}
-  .topbar{padding-top:calc(8px + var(--safe-top))}
+  .topbar,.project-topbar{padding-top:calc(8px + var(--safe-top))}
+  .kanban{padding:12px}
+  .kanban-col{min-width:240px}
+  .form-row{flex-direction:column;gap:0}
+  .project-stats{gap:8px}
+  .stat-card{min-width:70px;padding:10px 8px}
+  .stat-card .num{font-size:20px}
 }
 </style>
 </head>
@@ -139,9 +224,18 @@ html,body{height:100%;overflow:hidden;font-family:-apple-system,BlinkMacSystemFo
   <div id="sidebar" class="hidden">
     <div class="sidebar-header">
       <h2>Claude Chat</h2>
-      <button class="new-chat-btn" onclick="newConversation()">+ New</button>
+      <button class="new-chat-btn" id="newBtn" onclick="newConversation()">+ New</button>
     </div>
-    <div class="conv-list" id="convList"></div>
+    <div class="sidebar-tabs">
+      <div class="sidebar-tab active" data-tab="chats" onclick="switchSidebarTab('chats')">Chats</div>
+      <div class="sidebar-tab" data-tab="projects" onclick="switchSidebarTab('projects')">Projects</div>
+    </div>
+    <div class="sidebar-panel active" id="chatsPanel">
+      <div class="conv-list" id="convList"></div>
+    </div>
+    <div class="sidebar-panel" id="projectsPanel">
+      <div class="project-list" id="projectList"></div>
+    </div>
     <div class="sidebar-footer">
       <button class="settings-btn" onclick="openSettings()">
         <span>&#9881;</span> Settings
@@ -149,27 +243,49 @@ html,body{height:100%;overflow:hidden;font-family:-apple-system,BlinkMacSystemFo
     </div>
   </div>
   <div id="main">
-    <div class="topbar">
-      <button class="menu-btn" onclick="toggleSidebar()">&#9776;</button>
-      <span class="conv-title" id="convTitle">New Chat</span>
-      <select class="model-select" id="modelSelect">
-        <option value="claude-sonnet-4-20250514">Sonnet 4</option>
-        <option value="claude-opus-4-20250514">Opus 4</option>
-        <option value="claude-haiku-4-20250514">Haiku 4</option>
-      </select>
-    </div>
-    <div class="messages" id="messages">
-      <div class="welcome">
-        <h1>Claude Chat</h1>
-        <p>Start a conversation with Claude. Your chats are saved locally on this device.</p>
+    <!-- CHAT VIEW -->
+    <div id="chatView">
+      <div class="topbar">
+        <button class="menu-btn" onclick="toggleSidebar()">&#9776;</button>
+        <span class="conv-title" id="convTitle">New Chat</span>
+        <select class="model-select" id="modelSelect">
+          <option value="claude-sonnet-4-20250514">Sonnet 4</option>
+          <option value="claude-opus-4-20250514">Opus 4</option>
+          <option value="claude-haiku-4-20250514">Haiku 4</option>
+        </select>
+      </div>
+      <div class="messages" id="messages">
+        <div class="welcome">
+          <h1>Claude Chat</h1>
+          <p>Start a conversation with Claude. Your chats are saved locally on this device.</p>
+        </div>
+      </div>
+      <div class="input-area">
+        <div class="input-wrap">
+          <textarea id="input" placeholder="Message Claude..." rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+          <button class="send-btn" id="sendBtn" onclick="handleSend()">&#10148;</button>
+        </div>
+        <div class="typing-hint" id="hint"></div>
       </div>
     </div>
-    <div class="input-area">
-      <div class="input-wrap">
-        <textarea id="input" placeholder="Message Claude..." rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
-        <button class="send-btn" id="sendBtn" onclick="handleSend()">&#10148;</button>
+
+    <!-- PROJECT VIEW -->
+    <div id="projectView">
+      <div class="project-topbar">
+        <button class="menu-btn" onclick="toggleSidebar()">&#9776;</button>
+        <span class="proj-name" id="projName">Select a Project</span>
+        <div class="view-toggle" id="viewToggle" style="display:none">
+          <button class="active" data-view="kanban" onclick="switchProjectView('kanban')">Board</button>
+          <button data-view="list" onclick="switchProjectView('list')">List</button>
+        </div>
+        <button class="add-task-btn" id="addTaskBtn" style="display:none" onclick="openTaskModal()">+ Task</button>
       </div>
-      <div class="typing-hint" id="hint"></div>
+      <div id="projectContent">
+        <div class="project-welcome">
+          <h1>Projects</h1>
+          <p>Create a project to start tracking tasks.</p>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -195,18 +311,86 @@ html,body{height:100%;overflow:hidden;font-family:-apple-system,BlinkMacSystemFo
   </div>
 </div>
 
+<!-- Project Modal -->
+<div class="modal-overlay" id="projectModal">
+  <div class="modal">
+    <h3 id="projectModalTitle">New Project</h3>
+    <label>Project Name</label>
+    <input type="text" id="projNameInput" placeholder="My Project">
+    <label>Description</label>
+    <textarea id="projDescInput" placeholder="What is this project about?"></textarea>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeProjectModal()">Cancel</button>
+      <button class="btn-danger" id="deleteProjBtn" style="display:none" onclick="deleteCurrentProject()">Delete</button>
+      <button class="btn-primary" onclick="saveProject()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Task Modal -->
+<div class="modal-overlay" id="taskModal">
+  <div class="modal">
+    <h3 id="taskModalTitle">New Task</h3>
+    <label>Title</label>
+    <input type="text" id="taskTitleInput" placeholder="Task title">
+    <label>Description</label>
+    <textarea id="taskDescInput" placeholder="Details about this task..."></textarea>
+    <div class="form-row">
+      <div>
+        <label>Status</label>
+        <select id="taskStatusInput">
+          <option value="todo">To Do</option>
+          <option value="progress">In Progress</option>
+          <option value="review">Review</option>
+          <option value="done">Done</option>
+        </select>
+      </div>
+      <div>
+        <label>Priority</label>
+        <select id="taskPriorityInput">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div>
+        <label>Due Date</label>
+        <input type="date" id="taskDueInput">
+      </div>
+      <div>
+        <label>Assignee</label>
+        <input type="text" id="taskAssigneeInput" placeholder="Name">
+      </div>
+    </div>
+    <label>Tags (comma separated)</label>
+    <input type="text" id="taskTagsInput" placeholder="frontend, bug, feature">
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeTaskModal()">Cancel</button>
+      <button class="btn-danger" id="deleteTaskBtn" style="display:none" onclick="deleteCurrentTask()">Delete</button>
+      <button class="btn-primary" onclick="saveTask()">Save</button>
+    </div>
+  </div>
+</div>
+
 <script>
-// ---- State ----
+// ===== STATE =====
 let conversations = JSON.parse(localStorage.getItem("cc_convs") || "[]");
+let projects = JSON.parse(localStorage.getItem("cc_projects") || "[]");
 let currentId = null;
+let currentProjectId = null;
+let currentView = "chat"; // "chat" or "project"
+let projectViewMode = "kanban"; // "kanban" or "list"
+let editingTaskId = null;
 let streaming = false;
 let abortCtrl = null;
 
-function getSettings() {
-  return JSON.parse(localStorage.getItem("cc_settings") || "{}");
-}
+function getSettings() { return JSON.parse(localStorage.getItem("cc_settings") || "{}"); }
+function saveConvs() { localStorage.setItem("cc_convs", JSON.stringify(conversations)); }
+function saveProjects() { localStorage.setItem("cc_projects", JSON.stringify(projects)); }
 
-// ---- Init ----
+// ===== INIT =====
 function init() {
   const s = getSettings();
   if (s.apiKey) document.getElementById("apiKeyInput").value = s.apiKey;
@@ -216,58 +400,75 @@ function init() {
     document.getElementById("modelSelect").value = s.defaultModel;
   }
   renderConvList();
+  renderProjectList();
   if (!s.apiKey) openSettings();
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");
-  // Show sidebar on desktop
-  if (window.innerWidth > 768) {
-    document.getElementById("sidebar").classList.remove("hidden");
+  if (window.innerWidth > 768) document.getElementById("sidebar").classList.remove("hidden");
+}
+
+// ===== SIDEBAR TABS =====
+function switchSidebarTab(tab) {
+  document.querySelectorAll(".sidebar-tab").forEach(t => t.classList.toggle("active", t.dataset.tab === tab));
+  document.getElementById("chatsPanel").classList.toggle("active", tab === "chats");
+  document.getElementById("projectsPanel").classList.toggle("active", tab === "projects");
+  const btn = document.getElementById("newBtn");
+  if (tab === "chats") {
+    btn.textContent = "+ New";
+    btn.onclick = newConversation;
+  } else {
+    btn.textContent = "+ Project";
+    btn.onclick = openNewProjectModal;
   }
 }
 
-// ---- Conversations ----
-function save() {
-  localStorage.setItem("cc_convs", JSON.stringify(conversations));
+function switchToView(view) {
+  currentView = view;
+  document.getElementById("chatView").classList.toggle("hidden", view !== "chat");
+  document.getElementById("projectView").classList.toggle("active", view === "project");
 }
 
+// ===== CONVERSATIONS =====
 function newConversation() {
+  switchToView("chat");
   const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   conversations.unshift({ id, title: "New Chat", messages: [], model: document.getElementById("modelSelect").value, created: Date.now() });
-  save();
+  saveConvs();
   loadConversation(id);
   renderConvList();
   if (window.innerWidth <= 768) toggleSidebar();
 }
 
 function loadConversation(id) {
+  switchToView("chat");
   currentId = id;
+  currentProjectId = null;
   const conv = conversations.find(c => c.id === id);
   if (!conv) return;
   document.getElementById("convTitle").textContent = conv.title;
   document.getElementById("modelSelect").value = conv.model || "claude-sonnet-4-20250514";
   renderMessages(conv.messages);
   renderConvList();
+  renderProjectList();
 }
 
 function deleteConversation(id, e) {
   e.stopPropagation();
   conversations = conversations.filter(c => c.id !== id);
-  save();
+  saveConvs();
   if (currentId === id) {
     currentId = null;
-    document.getElementById("messages").innerHTML = `<div class="welcome"><h1>Claude Chat</h1><p>Start a conversation with Claude.</p></div>`;
+    document.getElementById("messages").innerHTML = '<div class="welcome"><h1>Claude Chat</h1><p>Start a conversation with Claude.</p></div>';
     document.getElementById("convTitle").textContent = "New Chat";
   }
   renderConvList();
 }
 
 function renderConvList() {
-  const el = document.getElementById("convList");
-  el.innerHTML = conversations.map(c => `
+  document.getElementById("convList").innerHTML = conversations.map(c => `
     <div class="conv-item ${c.id === currentId ? 'active' : ''}" onclick="loadConversation('${c.id}')">
       <span class="title">${escapeHtml(c.title)}</span>
       <button class="delete-btn" onclick="deleteConversation('${c.id}',event)" title="Delete">&#10005;</button>
-    </div>
-  `).join("");
+    </div>`).join("");
 }
 
 function autoTitle(conv) {
@@ -275,119 +476,87 @@ function autoTitle(conv) {
     const first = conv.messages[0].content;
     conv.title = first.slice(0, 40) + (first.length > 40 ? "..." : "");
     document.getElementById("convTitle").textContent = conv.title;
-    save();
+    saveConvs();
     renderConvList();
   }
 }
 
-// ---- Render ----
+// ===== MESSAGES =====
 function renderMessages(msgs) {
   const el = document.getElementById("messages");
   if (!msgs.length) {
-    el.innerHTML = `<div class="welcome"><h1>Claude Chat</h1><p>Start a conversation with Claude.</p></div>`;
+    el.innerHTML = '<div class="welcome"><h1>Claude Chat</h1><p>Start a conversation with Claude.</p></div>';
     return;
   }
-  el.innerHTML = msgs.map((m, i) => msgHtml(m, i)).join("");
+  el.innerHTML = msgs.map(m => msgHtml(m)).join("");
   el.scrollTop = el.scrollHeight;
 }
 
 function msgHtml(m) {
   const isUser = m.role === "user";
-  return `<div class="msg ${isUser ? 'msg-user' : 'msg-ai'}">
-    <div class="msg-avatar">${isUser ? 'U' : 'C'}</div>
+  return `<div class="msg ${isUser?'msg-user':'msg-ai'}">
+    <div class="msg-avatar">${isUser?'U':'C'}</div>
     <div class="msg-body">
-      <div class="msg-role">${isUser ? 'You' : 'Claude'}</div>
-      <div class="msg-content">${isUser ? escapeHtml(m.content).replace(/\n/g, '<br>') : renderMarkdown(m.content)}</div>
-    </div>
-  </div>`;
+      <div class="msg-role">${isUser?'You':'Claude'}</div>
+      <div class="msg-content">${isUser ? escapeHtml(m.content).replace(/\n/g,'<br>') : renderMarkdown(m.content)}</div>
+    </div></div>`;
 }
 
-// ---- Markdown ----
+// ===== MARKDOWN =====
 function renderMarkdown(text) {
-  let html = text;
-  // Code blocks
-  html = html.replace(/```(\w*)\n([\s\S]*?)```/g, (_, lang, code) => {
-    return `<pre><code class="lang-${lang}">${escapeHtml(code.trim())}</code><button class="copy-code" onclick="copyCode(this)">Copy</button></pre>`;
-  });
-  // Inline code
-  html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
-  // Headers
-  html = html.replace(/^### (.+)$/gm, '<h3>$1</h3>');
-  html = html.replace(/^## (.+)$/gm, '<h2>$1</h2>');
-  html = html.replace(/^# (.+)$/gm, '<h1>$1</h1>');
-  // Bold, italic
-  html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-  html = html.replace(/\*(.+?)\*/g, '<em>$1</em>');
-  // Links
-  html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
-  // Blockquotes
-  html = html.replace(/^> (.+)$/gm, '<blockquote>$1</blockquote>');
-  // Unordered lists
-  html = html.replace(/^[-*] (.+)$/gm, '<li>$1</li>');
-  html = html.replace(/(<li>.*<\/li>)/s, '<ul>$1</ul>');
-  // Ordered lists
-  html = html.replace(/^\d+\. (.+)$/gm, '<li>$1</li>');
-  // HR
-  html = html.replace(/^---$/gm, '<hr>');
-  // Paragraphs
-  html = html.replace(/\n\n/g, '</p><p>');
-  html = html.replace(/\n/g, '<br>');
-  html = '<p>' + html + '</p>';
-  html = html.replace(/<p><(h[123]|pre|ul|ol|blockquote|hr)/g, '<$1');
-  html = html.replace(/<\/(h[123]|pre|ul|ol|blockquote)><\/p>/g, '</$1>');
-  return html;
+  let h = text;
+  h = h.replace(/```(\w*)\n([\s\S]*?)```/g, (_, l, c) => `<pre><code class="lang-${l}">${escapeHtml(c.trim())}</code><button class="copy-code" onclick="copyCode(this)">Copy</button></pre>`);
+  h = h.replace(/`([^`]+)`/g, '<code>$1</code>');
+  h = h.replace(/^### (.+)$/gm, '<h3>$1</h3>');
+  h = h.replace(/^## (.+)$/gm, '<h2>$1</h2>');
+  h = h.replace(/^# (.+)$/gm, '<h1>$1</h1>');
+  h = h.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  h = h.replace(/\*(.+?)\*/g, '<em>$1</em>');
+  h = h.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  h = h.replace(/^> (.+)$/gm, '<blockquote>$1</blockquote>');
+  h = h.replace(/^[-*] (.+)$/gm, '<li>$1</li>');
+  h = h.replace(/(<li>.*<\/li>)/s, '<ul>$1</ul>');
+  h = h.replace(/^\d+\. (.+)$/gm, '<li>$1</li>');
+  h = h.replace(/^---$/gm, '<hr>');
+  h = h.replace(/\n\n/g, '</p><p>');
+  h = h.replace(/\n/g, '<br>');
+  h = '<p>' + h + '</p>';
+  h = h.replace(/<p><(h[123]|pre|ul|ol|blockquote|hr)/g, '<$1');
+  h = h.replace(/<\/(h[123]|pre|ul|ol|blockquote)><\/p>/g, '</$1>');
+  return h;
 }
 
-function escapeHtml(s) {
-  return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-}
-
+function escapeHtml(s) { return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function copyCode(btn) {
-  const code = btn.previousElementSibling.textContent;
-  navigator.clipboard.writeText(code);
+  navigator.clipboard.writeText(btn.previousElementSibling.textContent);
   btn.textContent = "Copied!";
   setTimeout(() => btn.textContent = "Copy", 1500);
 }
 
-// ---- Send / Stream ----
+// ===== SEND / STREAM =====
 async function handleSend() {
   if (streaming) { stopStream(); return; }
   const input = document.getElementById("input");
   const text = input.value.trim();
   if (!text) return;
-
   const s = getSettings();
   if (!s.apiKey) { openSettings(); return; }
-
   if (!currentId) newConversation();
   const conv = conversations.find(c => c.id === currentId);
   conv.model = document.getElementById("modelSelect").value;
-
   conv.messages.push({ role: "user", content: text });
-  input.value = "";
-  autoResize(input);
+  input.value = ""; autoResize(input);
   renderMessages(conv.messages);
-  autoTitle(conv);
-  save();
+  autoTitle(conv); saveConvs();
 
-  // Add empty assistant message
   conv.messages.push({ role: "assistant", content: "" });
   const messagesEl = document.getElementById("messages");
-  messagesEl.innerHTML += `<div class="msg msg-ai streaming" id="streamMsg">
-    <div class="msg-avatar">C</div>
-    <div class="msg-body">
-      <div class="msg-role">Claude</div>
-      <div class="msg-content" id="streamContent"></div>
-    </div>
-  </div>`;
+  messagesEl.innerHTML += `<div class="msg msg-ai streaming" id="streamMsg"><div class="msg-avatar">C</div><div class="msg-body"><div class="msg-role">Claude</div><div class="msg-content" id="streamContent"></div></div></div>`;
   messagesEl.scrollTop = messagesEl.scrollHeight;
 
   const sendBtn = document.getElementById("sendBtn");
-  sendBtn.innerHTML = "&#9632;";
-  sendBtn.classList.add("stop");
-  streaming = true;
-
-  abortCtrl = new AbortController();
+  sendBtn.innerHTML = "&#9632;"; sendBtn.classList.add("stop");
+  streaming = true; abortCtrl = new AbortController();
 
   try {
     const apiMessages = conv.messages.slice(0, -1).map(m => ({ role: m.role, content: m.content }));
@@ -397,88 +566,52 @@ async function handleSend() {
       body: JSON.stringify({ messages: apiMessages, model: conv.model, system: s.systemPrompt || undefined }),
       signal: abortCtrl.signal,
     });
-
     const reader = res.body.getReader();
     const decoder = new TextDecoder();
-    let buffer = "";
-    let fullText = "";
-
+    let buffer = "", fullText = "";
     while (true) {
       const { done, value } = await reader.read();
       if (done) break;
       buffer += decoder.decode(value, { stream: true });
-      const lines = buffer.split("\n");
-      buffer = lines.pop();
+      const lines = buffer.split("\n"); buffer = lines.pop();
       for (const line of lines) {
         if (!line.startsWith("data: ")) continue;
         try {
           const data = JSON.parse(line.slice(6));
           if (data.error) throw new Error(data.error);
-          if (data.text) {
-            fullText += data.text;
-            document.getElementById("streamContent").innerHTML = renderMarkdown(fullText);
-            messagesEl.scrollTop = messagesEl.scrollHeight;
-          }
-          if (data.done) {
-            const hint = document.getElementById("hint");
-            if (data.usage) hint.textContent = `Tokens: ${data.usage.input_tokens} in / ${data.usage.output_tokens} out`;
-          }
-        } catch (e) {
-          if (e.message !== "Unexpected end of JSON input") console.error(e);
-        }
+          if (data.text) { fullText += data.text; document.getElementById("streamContent").innerHTML = renderMarkdown(fullText); messagesEl.scrollTop = messagesEl.scrollHeight; }
+          if (data.done && data.usage) document.getElementById("hint").textContent = `Tokens: ${data.usage.input_tokens} in / ${data.usage.output_tokens} out`;
+        } catch (e) { if (e.message !== "Unexpected end of JSON input") console.error(e); }
       }
     }
-
     conv.messages[conv.messages.length - 1].content = fullText;
-    save();
+    saveConvs();
   } catch (e) {
     if (e.name !== "AbortError") {
       const errMsg = `Error: ${e.message}`;
       conv.messages[conv.messages.length - 1].content = errMsg;
       document.getElementById("streamContent").innerHTML = `<span style="color:var(--danger)">${escapeHtml(errMsg)}</span>`;
-      save();
+      saveConvs();
     }
   }
-
-  const streamEl = document.getElementById("streamMsg");
-  if (streamEl) streamEl.classList.remove("streaming");
-  sendBtn.innerHTML = "&#10148;";
-  sendBtn.classList.remove("stop");
-  streaming = false;
-  abortCtrl = null;
+  const s2 = document.getElementById("streamMsg"); if (s2) s2.classList.remove("streaming");
+  sendBtn.innerHTML = "&#10148;"; sendBtn.classList.remove("stop");
+  streaming = false; abortCtrl = null;
 }
+function stopStream() { if (abortCtrl) abortCtrl.abort(); }
 
-function stopStream() {
-  if (abortCtrl) abortCtrl.abort();
-}
+// ===== INPUT =====
+function handleKey(e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); handleSend(); } }
+function autoResize(el) { el.style.height = "auto"; el.style.height = Math.min(el.scrollHeight, 200) + "px"; }
 
-// ---- Input ----
-function handleKey(e) {
-  if (e.key === "Enter" && !e.shiftKey) {
-    e.preventDefault();
-    handleSend();
-  }
-}
-
-function autoResize(el) {
-  el.style.height = "auto";
-  el.style.height = Math.min(el.scrollHeight, 200) + "px";
-}
-
-// ---- Sidebar ----
+// ===== SIDEBAR =====
 function toggleSidebar() {
-  const sb = document.getElementById("sidebar");
-  const ov = document.getElementById("sidebarOverlay");
-  if (window.innerWidth <= 768) {
-    sb.classList.toggle("show");
-    ov.classList.toggle("show");
-    sb.classList.remove("hidden");
-  } else {
-    sb.classList.toggle("hidden");
-  }
+  const sb = document.getElementById("sidebar"), ov = document.getElementById("sidebarOverlay");
+  if (window.innerWidth <= 768) { sb.classList.toggle("show"); ov.classList.toggle("show"); sb.classList.remove("hidden"); }
+  else { sb.classList.toggle("hidden"); }
 }
 
-// ---- Settings ----
+// ===== SETTINGS =====
 function openSettings() {
   const s = getSettings();
   document.getElementById("apiKeyInput").value = s.apiKey || "";
@@ -486,17 +619,310 @@ function openSettings() {
   document.getElementById("defaultModel").value = s.defaultModel || "claude-sonnet-4-20250514";
   document.getElementById("settingsModal").classList.add("show");
 }
-
-function closeSettings() {
-  document.getElementById("settingsModal").classList.remove("show");
+function closeSettings() { document.getElementById("settingsModal").classList.remove("show"); }
+function saveSettings() {
+  const settings = { apiKey: document.getElementById("apiKeyInput").value.trim(), systemPrompt: document.getElementById("systemPrompt").value.trim(), defaultModel: document.getElementById("defaultModel").value };
+  localStorage.setItem("cc_settings", JSON.stringify(settings));
+  document.getElementById("modelSelect").value = settings.defaultModel;
+  closeSettings();
 }
 
-function saveSettings() {
-  const settings = {
-    apiKey: document.getElementById("apiKeyInput").value.trim(),
-    systemPrompt: document.getElementById("systemPrompt").value.trim(),
-    defaultModel: document.getElementById("defaultModel").value,
+// ===== PROJECTS =====
+function openNewProjectModal() {
+  document.getElementById("projectModalTitle").textContent = "New Project";
+  document.getElementById("projNameInput").value = "";
+  document.getElementById("projDescInput").value = "";
+  document.getElementById("deleteProjBtn").style.display = "none";
+  document.getElementById("projectModal").classList.add("show");
+}
+
+function openEditProjectModal() {
+  const proj = projects.find(p => p.id === currentProjectId);
+  if (!proj) return;
+  document.getElementById("projectModalTitle").textContent = "Edit Project";
+  document.getElementById("projNameInput").value = proj.name;
+  document.getElementById("projDescInput").value = proj.description || "";
+  document.getElementById("deleteProjBtn").style.display = "inline-block";
+  document.getElementById("projectModal").classList.add("show");
+}
+
+function closeProjectModal() { document.getElementById("projectModal").classList.remove("show"); }
+
+function saveProject() {
+  const name = document.getElementById("projNameInput").value.trim();
+  if (!name) return;
+  const desc = document.getElementById("projDescInput").value.trim();
+  if (document.getElementById("projectModalTitle").textContent === "Edit Project" && currentProjectId) {
+    const proj = projects.find(p => p.id === currentProjectId);
+    if (proj) { proj.name = name; proj.description = desc; }
+  } else {
+    const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    projects.unshift({ id, name, description: desc, tasks: [], created: Date.now() });
+    currentProjectId = id;
+  }
+  saveProjects(); closeProjectModal();
+  renderProjectList();
+  if (currentProjectId) loadProject(currentProjectId);
+}
+
+function deleteCurrentProject() {
+  projects = projects.filter(p => p.id !== currentProjectId);
+  saveProjects(); closeProjectModal();
+  currentProjectId = null;
+  renderProjectList();
+  document.getElementById("projName").textContent = "Select a Project";
+  document.getElementById("viewToggle").style.display = "none";
+  document.getElementById("addTaskBtn").style.display = "none";
+  document.getElementById("projectContent").innerHTML = '<div class="project-welcome"><h1>Projects</h1><p>Create a project to start tracking tasks.</p></div>';
+}
+
+function loadProject(id) {
+  switchToView("project");
+  currentProjectId = id;
+  currentId = null;
+  const proj = projects.find(p => p.id === id);
+  if (!proj) return;
+  document.getElementById("projName").textContent = proj.name;
+  document.getElementById("projName").ondblclick = openEditProjectModal;
+  document.getElementById("viewToggle").style.display = "flex";
+  document.getElementById("addTaskBtn").style.display = "inline-block";
+  renderProjectList();
+  renderConvList();
+  renderProjectContent();
+  if (window.innerWidth <= 768) toggleSidebar();
+}
+
+function renderProjectList() {
+  document.getElementById("projectList").innerHTML = projects.map(p => {
+    const taskCount = p.tasks ? p.tasks.length : 0;
+    const doneCount = p.tasks ? p.tasks.filter(t => t.status === "done").length : 0;
+    return `<div class="project-item ${p.id === currentProjectId ? 'active' : ''}" onclick="loadProject('${p.id}')">
+      <span class="title">${escapeHtml(p.name)}</span>
+      <span class="badge">${doneCount}/${taskCount}</span>
+      <button class="delete-btn" onclick="event.stopPropagation();deleteProjectById('${p.id}')" title="Delete">&#10005;</button>
+    </div>`;
+  }).join("");
+}
+
+function deleteProjectById(id) {
+  projects = projects.filter(p => p.id !== id);
+  saveProjects();
+  if (currentProjectId === id) { currentProjectId = null; switchToView("project"); document.getElementById("projName").textContent = "Select a Project"; document.getElementById("viewToggle").style.display = "none"; document.getElementById("addTaskBtn").style.display = "none"; document.getElementById("projectContent").innerHTML = '<div class="project-welcome"><h1>Projects</h1><p>Create a project to start tracking tasks.</p></div>'; }
+  renderProjectList();
+}
+
+// ===== PROJECT CONTENT =====
+function renderProjectContent() {
+  const proj = projects.find(p => p.id === currentProjectId);
+  if (!proj) return;
+  const tasks = proj.tasks || [];
+  const done = tasks.filter(t => t.status === "done").length;
+  const total = tasks.length;
+  const pct = total ? Math.round(done / total * 100) : 0;
+
+  let statsHtml = `<div class="project-stats">
+    <div class="stat-card"><div class="num">${total}</div><div class="label">Total</div></div>
+    <div class="stat-card"><div class="num">${tasks.filter(t=>t.status==="todo").length}</div><div class="label">To Do</div></div>
+    <div class="stat-card"><div class="num">${tasks.filter(t=>t.status==="progress").length}</div><div class="label">In Progress</div></div>
+    <div class="stat-card"><div class="num">${done}</div><div class="label">Done</div></div>
+  </div>
+  <div class="progress-bar"><div class="fill" style="width:${pct}%"></div></div>`;
+
+  if (projectViewMode === "kanban") {
+    const cols = [
+      { key: "todo", label: "To Do", cls: "col-todo" },
+      { key: "progress", label: "In Progress", cls: "col-progress" },
+      { key: "review", label: "Review", cls: "col-review" },
+      { key: "done", label: "Done", cls: "col-done" },
+    ];
+    let kanban = '<div class="kanban">';
+    for (const col of cols) {
+      const colTasks = tasks.filter(t => t.status === col.key);
+      kanban += `<div class="kanban-col ${col.cls}">
+        <div class="kanban-col-header"><h3>${col.label}</h3><span class="count">${colTasks.length}</span></div>
+        <div class="kanban-cards" ondragover="event.preventDefault()" ondrop="dropTask(event,'${col.key}')">
+          ${colTasks.map(t => taskCardHtml(t)).join("")}
+        </div></div>`;
+    }
+    kanban += '</div>';
+    document.getElementById("projectContent").innerHTML = statsHtml + kanban;
+  } else {
+    const sections = [
+      { key: "todo", label: "To Do" },
+      { key: "progress", label: "In Progress" },
+      { key: "review", label: "Review" },
+      { key: "done", label: "Done" },
+    ];
+    let list = '<div class="task-list-view">';
+    for (const sec of sections) {
+      const secTasks = tasks.filter(t => t.status === sec.key);
+      if (!secTasks.length) continue;
+      list += `<div class="task-list-section"><h3>${sec.label}</h3>`;
+      for (const t of secTasks) {
+        const isDone = t.status === "done";
+        const dueStr = t.due ? formatDue(t.due) : "";
+        list += `<div class="task-row" onclick="openEditTask('${t.id}')">
+          <div class="task-checkbox ${isDone ? 'checked' : ''}" onclick="event.stopPropagation();toggleTaskDone('${t.id}')">${isDone ? '&#10003;' : ''}</div>
+          <span class="task-row-title ${isDone ? 'done-text' : ''}">${escapeHtml(t.title)}</span>
+          <div class="task-row-meta">
+            <span class="task-tag tag-${t.priority}">${t.priority}</span>
+            ${dueStr ? `<span class="task-due ${isOverdue(t.due) && !isDone ? 'overdue' : ''}">${dueStr}</span>` : ''}
+          </div>
+        </div>`;
+      }
+      list += '</div>';
+    }
+    list += '</div>';
+    document.getElementById("projectContent").innerHTML = statsHtml + list;
+  }
+}
+
+function taskCardHtml(t) {
+  const dueStr = t.due ? formatDue(t.due) : "";
+  const isDone = t.status === "done";
+  const tags = (t.tags || []).map(tag => `<span class="task-tag" style="background:var(--surface3);color:var(--text2)">${escapeHtml(tag)}</span>`).join("");
+  return `<div class="task-card" draggable="true" ondragstart="dragTask(event,'${t.id}')" onclick="openEditTask('${t.id}')">
+    <div class="task-card-title">${escapeHtml(t.title)}</div>
+    ${t.description ? `<div class="task-card-desc">${escapeHtml(t.description)}</div>` : ''}
+    <div class="task-card-meta">
+      <span class="task-tag tag-${t.priority}">${t.priority}</span>
+      ${tags}
+      ${dueStr ? `<span class="task-due ${isOverdue(t.due) && !isDone ? 'overdue' : ''}">${dueStr}</span>` : ''}
+      ${t.assignee ? `<span class="task-assignee">${escapeHtml(t.assignee)}</span>` : ''}
+    </div>
+  </div>`;
+}
+
+function formatDue(dateStr) {
+  const d = new Date(dateStr + "T00:00:00");
+  const now = new Date(); now.setHours(0,0,0,0);
+  const diff = Math.ceil((d - now) / 86400000);
+  if (diff === 0) return "Today";
+  if (diff === 1) return "Tomorrow";
+  if (diff === -1) return "Yesterday";
+  if (diff < -1) return `${Math.abs(diff)}d overdue`;
+  if (diff <= 7) return `${diff}d left`;
+  return d.toLocaleDateString("zh-TW", { month: "short", day: "numeric" });
+}
+
+function isOverdue(dateStr) {
+  const d = new Date(dateStr + "T00:00:00");
+  const now = new Date(); now.setHours(0,0,0,0);
+  return d < now;
+}
+
+// ===== DRAG & DROP =====
+let draggedTaskId = null;
+function dragTask(e, id) { draggedTaskId = id; e.dataTransfer.effectAllowed = "move"; }
+function dropTask(e, status) {
+  e.preventDefault();
+  if (!draggedTaskId) return;
+  const proj = projects.find(p => p.id === currentProjectId);
+  if (!proj) return;
+  const task = proj.tasks.find(t => t.id === draggedTaskId);
+  if (task) { task.status = status; task.updated = Date.now(); saveProjects(); renderProjectContent(); }
+  draggedTaskId = null;
+}
+
+// ===== TASK MODAL =====
+function openTaskModal() {
+  editingTaskId = null;
+  document.getElementById("taskModalTitle").textContent = "New Task";
+  document.getElementById("taskTitleInput").value = "";
+  document.getElementById("taskDescInput").value = "";
+  document.getElementById("taskStatusInput").value = "todo";
+  document.getElementById("taskPriorityInput").value = "medium";
+  document.getElementById("taskDueInput").value = "";
+  document.getElementById("taskAssigneeInput").value = "";
+  document.getElementById("taskTagsInput").value = "";
+  document.getElementById("deleteTaskBtn").style.display = "none";
+  document.getElementById("taskModal").classList.add("show");
+}
+
+function openEditTask(taskId) {
+  const proj = projects.find(p => p.id === currentProjectId);
+  if (!proj) return;
+  const task = proj.tasks.find(t => t.id === taskId);
+  if (!task) return;
+  editingTaskId = taskId;
+  document.getElementById("taskModalTitle").textContent = "Edit Task";
+  document.getElementById("taskTitleInput").value = task.title;
+  document.getElementById("taskDescInput").value = task.description || "";
+  document.getElementById("taskStatusInput").value = task.status;
+  document.getElementById("taskPriorityInput").value = task.priority;
+  document.getElementById("taskDueInput").value = task.due || "";
+  document.getElementById("taskAssigneeInput").value = task.assignee || "";
+  document.getElementById("taskTagsInput").value = (task.tags || []).join(", ");
+  document.getElementById("deleteTaskBtn").style.display = "inline-block";
+  document.getElementById("taskModal").classList.add("show");
+}
+
+function closeTaskModal() { document.getElementById("taskModal").classList.remove("show"); editingTaskId = null; }
+
+function saveTask() {
+  const title = document.getElementById("taskTitleInput").value.trim();
+  if (!title) return;
+  const proj = projects.find(p => p.id === currentProjectId);
+  if (!proj) return;
+
+  const taskData = {
+    title,
+    description: document.getElementById("taskDescInput").value.trim(),
+    status: document.getElementById("taskStatusInput").value,
+    priority: document.getElementById("taskPriorityInput").value,
+    due: document.getElementById("taskDueInput").value || null,
+    assignee: document.getElementById("taskAssigneeInput").value.trim() || null,
+    tags: document.getElementById("taskTagsInput").value.split(",").map(s => s.trim()).filter(Boolean),
+    updated: Date.now(),
   };
+
+  if (editingTaskId) {
+    const task = proj.tasks.find(t => t.id === editingTaskId);
+    if (task) Object.assign(task, taskData);
+  } else {
+    if (!proj.tasks) proj.tasks = [];
+    proj.tasks.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), ...taskData, created: Date.now() });
+  }
+  saveProjects(); closeTaskModal();
+  renderProjectContent(); renderProjectList();
+}
+
+function deleteCurrentTask() {
+  const proj = projects.find(p => p.id === currentProjectId);
+  if (!proj) return;
+  proj.tasks = proj.tasks.filter(t => t.id !== editingTaskId);
+  saveProjects(); closeTaskModal();
+  renderProjectContent(); renderProjectList();
+}
+
+function toggleTaskDone(taskId) {
+  const proj = projects.find(p => p.id === currentProjectId);
+  if (!proj) return;
+  const task = proj.tasks.find(t => t.id === taskId);
+  if (!task) return;
+  task.status = task.status === "done" ? "todo" : "done";
+  task.updated = Date.now();
+  saveProjects(); renderProjectContent(); renderProjectList();
+}
+
+// ===== PROJECT VIEW TOGGLE =====
+function switchProjectView(mode) {
+  projectViewMode = mode;
+  document.querySelectorAll(".view-toggle button").forEach(b => b.classList.toggle("active", b.dataset.view === mode));
+  renderProjectContent();
+}
+
+// ===== SETTINGS =====
+function openSettings() {
+  const s = getSettings();
+  document.getElementById("apiKeyInput").value = s.apiKey || "";
+  document.getElementById("systemPrompt").value = s.systemPrompt || "";
+  document.getElementById("defaultModel").value = s.defaultModel || "claude-sonnet-4-20250514";
+  document.getElementById("settingsModal").classList.add("show");
+}
+function closeSettings() { document.getElementById("settingsModal").classList.remove("show"); }
+function saveSettings() {
+  const settings = { apiKey: document.getElementById("apiKeyInput").value.trim(), systemPrompt: document.getElementById("systemPrompt").value.trim(), defaultModel: document.getElementById("defaultModel").value };
   localStorage.setItem("cc_settings", JSON.stringify(settings));
   document.getElementById("modelSelect").value = settings.defaultModel;
   closeSettings();
